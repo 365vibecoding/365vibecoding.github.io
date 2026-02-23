@@ -1,0 +1,71 @@
+  <div class="flex min-h-screen">
+
+    <!-- Sidebar -->
+    <aside class="w-64 bg-white border-r border-gray-200 p-4 hidden md:block">
+      <h2 class="text-xl font-bold mb-4">Tailwind CSS Course</h2>
+
+      <nav class="space-y-2">
+        <a href="#" class="block px-3 py-2 rounded bg-blue-100 text-blue-700 font-medium">
+          1. Tailwind란 무엇인가
+        </a>
+        <a href="#" class="block px-3 py-2 rounded hover:bg-gray-100">
+          2. Utility-First 이해하기
+        </a>
+        <a href="#" class="block px-3 py-2 rounded hover:bg-gray-100">
+          3. Responsive 클래스
+        </a>
+        <a href="#" class="block px-3 py-2 rounded hover:bg-gray-100">
+          4. 상태 클래스 (hover, focus)
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-6">
+      <div class="max-w-3xl mx-auto">
+
+        <!-- Title -->
+        <h1 class="text-3xl font-bold mb-4">Tailwind란 무엇인가?</h1>
+
+        <!-- Description -->
+        <p class="text-lg leading-relaxed mb-6">
+          Tailwind CSS는 Utility-First 철학을 기반으로 하는 CSS 프레임워크입니다.
+          즉, 미리 만들어진 컴포넌트를 사용하는 대신, 작은 스타일 조각(유틸리티 클래스)을 조합하여
+          원하는 UI를 직접 구성하는 방식입니다.
+        </p>
+
+        <!-- Example Section -->
+        <h2 class="text-2xl font-semibold mb-3">예제: Tailwind 버튼 만들기</h2>
+
+        <p class="mb-4">
+          아래는 Tailwind 유틸리티 클래스를 조합해 만든 버튼 예제입니다.
+        </p>
+
+        <!-- Code Block -->
+        <pre class="bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto mb-6">
+<code>&lt;button
+  class="bg-blue-500 text-white px-4 py-2 rounded-lg shadow hover:bg-blue-600"
+&gt;
+  클릭하세요
+&lt;/button&gt;
+</code>
+        </pre>
+
+        <!-- Live Example -->
+        <div class="mb-10">
+          <button class="bg-blue-500 text-white px-4 py-2 rounded-lg shadow hover:bg-blue-600">
+            클릭하세요
+          </button>
+        </div>
+
+        <!-- Next Button -->
+        <div class="flex justify-end">
+          <button class="bg-green-600 text-white px-5 py-2 rounded-md font-semibold hover:bg-green-700">
+            다음 강의 →
+          </button>
+        </div>
+
+      </div>
+    </main>
+
+  </div>
