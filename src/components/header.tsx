@@ -2,6 +2,7 @@ import { Search, User, X } from "lucide-react"
 import React, { useState } from "react"
 import styled from "styled-components"
 import PopupMenu from "./popup-menu"
+import { useSelectedTopic } from "../zustand"
 
 const Wrapper = styled.div`
     background-color: black;
@@ -91,10 +92,8 @@ const MenuButton = styled.button`
 const Avata = styled.div`
     color: whitesmoke;
 `
-interface HeaderProps{
-    setCourse:(cousrse_id:string|undefined) => void
-}
-export default function Header({setCourse}:HeaderProps){
+export default function Header(){
+    const {setCourse, setModule, setTopic} = useSelectedTopic()
     const [keyword, setKeyword] = useState("")
     const [isActive, setActive] = useState(false);
     const [showMenu, setShowMenu] = useState(false);
@@ -111,6 +110,11 @@ export default function Header({setCourse}:HeaderProps){
         setKeyword("");
         setActive(false)
     }
+    const onClose = () => {
+        setTopic(null)
+        setModule(null)
+        setCourse(null)
+    }
     return (
         <Wrapper>
             <SearchWrapper>
@@ -126,7 +130,7 @@ export default function Header({setCourse}:HeaderProps){
                     placeholder="Search 12,300+ news articles, tutorials, and books"/>
                 </SearchWrapper>
             <Navigation>
-                <Title onClick={() => setCourse(undefined)}>
+                <Title onClick={onClose}>
                     무료 코드 캠프<Logo src="flame_icon.png" />
                 </Title>
                 <MenuWrapper>
@@ -136,7 +140,7 @@ export default function Header({setCourse}:HeaderProps){
                     </Avata>
                 </MenuWrapper>
             </Navigation>
-            {showMenu && <PopupMenu setCourse={setCourse} hideMenu={() => setShowMenu(false)}/>}
+            {showMenu && <PopupMenu hideMenu={() => setShowMenu(false)}/>}
         </Wrapper>
     )
 }

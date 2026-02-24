@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import type { ILearningStatus } from "./types";
+import type { ILearningStatus, ITopic } from "./types";
 // import { getAuth, onAuthStateChanged } from "firebase/auth";
 import { auth } from "./firebase";
 import { updateStatus as dbUpdateStatus, getStatus } from "./api/firebase_api";
@@ -116,15 +116,7 @@ export const useLearningStore = create<LearningStore>()(
 
       // Firestore → Zustand 초기 로드
       loadFromFirestore: async (user_email: string) => {
-        const result = await getStatus(user_email)
-        const data: ILearningStatus[] = [];
-        if(result.result){
-          result.data.forEach((item) => {
-            data.push({
-              ...item
-            })
-          })
-        }
+        const data = await getLearningStatus(user_email)
         set({ learning_status: data });
       },
 
@@ -142,9 +134,10 @@ export const useLearningStore = create<LearningStore>()(
           ),
           status,
         ];
-        set({ learning_status: updated });
         // Firestore 저장
         await dbUpdateStatus(user_email, status);
+        // store 저장
+        set({ learning_status: updated });
       },
     }),
     {
@@ -152,3 +145,40 @@ export const useLearningStore = create<LearningStore>()(
     }
   )
 );
+
+//학습코스 선택 여부 체크
+interface SelectedTopicStore {
+  selected_course_id: string | null;
+  selected_module_id: string | null;
+  selected_topic: ITopic | null;
+  setCourse: (id: string | null) => void;
+  setModule: (id: string | null) => void;
+  setTopic: (topic: ITopic | null) => void;
+}
+export const useSelectedTopic = create<SelectedTopicStore>((set) => ({
+  selected_course_id: null,
+  selected_module_id: null,
+  selected_topic: null,
+  setCourse: (id: string | null) => {
+    set({selected_course_id: id})
+  },
+  setModule: (id: string | null) => {
+    set({selected_module_id: id})
+  },
+  setTopic: (topic: ITopic | null) => {
+    set({selected_topic: topic})
+  },
+}));
+
+async function getLearningStatus(user_email: string){
+  const result = await getStatus(user_email)
+  const data: ILearningStatus[] = [];
+  if(result.result){
+    result.data.forEach((item) => {
+      data.push({
+        ...item
+      })
+    })
+  }
+  return data;
+}

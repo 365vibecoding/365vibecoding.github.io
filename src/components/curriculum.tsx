@@ -3,6 +3,7 @@ import { type LucideIcon } from "lucide-react"
 import type { ICurriculum } from "../types"
 import { useEffect, useState } from "react"
 import { curriculumList } from "../api/course_api"
+import { useSelectedTopic } from "../zustand"
 
 const Wrapper = styled.div`
     margin: 48px 12px;
@@ -23,11 +24,8 @@ const ItemWrapper = styled.div`
     flex-direction: column;
     gap: 12px;
 `
-interface CurriculumProp{
-    course_id?:string
-    setCourse:(id:string) => void
-}
-export default function Curriculum({course_id,setCourse}:CurriculumProp){
+export default function Curriculum(){
+    const {selected_course_id, setCourse} = useSelectedTopic()
     const [items, setItem] = useState<ICurriculum[]>([])
     useEffect(() => {
         (async () => {
@@ -48,7 +46,7 @@ export default function Curriculum({course_id,setCourse}:CurriculumProp){
             </Title>
             <ItemWrapper>
                 {items.map((data,i) =>
-                    (!course_id || data.id !== course_id) ? 
+                    (!selected_course_id || data.id !== selected_course_id) ? 
                     <CurriculumItem key={i} {...data} setCourse={setCourse} /> : null
                 )}
             </ItemWrapper>

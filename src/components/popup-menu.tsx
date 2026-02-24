@@ -2,7 +2,7 @@ import { signOut } from "firebase/auth"
 import styled from "styled-components"
 // import { useNavigate } from "react-router-dom";
 import { auth } from "../firebase"
-import { useAuthStore } from "../zustand"
+import { useAuthStore, useSelectedTopic } from "../zustand"
 
 const Wrapper = styled.div`
     position: fixed;
@@ -13,6 +13,7 @@ const Wrapper = styled.div`
     flex-direction: column;
     gap: 1px;
     background-color: wheat;
+    z-index: 999;
 `
 const MenuGroup = styled.ul`
     width: 100%;
@@ -29,10 +30,10 @@ const Menu = styled.li`
     cursor: pointer;
 `
 interface MenuProps{
-    setCourse: (course_id:string|undefined) => void
     hideMenu: () => void
 }
-export default function PopupMenu({setCourse, hideMenu}:MenuProps){
+export default function PopupMenu({hideMenu}:MenuProps){
+    const {setCourse} = useSelectedTopic()
     const { logout } = useAuthStore()
     const handleLogout = async () => {
         try{
@@ -40,7 +41,7 @@ export default function PopupMenu({setCourse, hideMenu}:MenuProps){
             // navigate('/');
             hideMenu()
             logout()
-            setCourse(undefined)
+            setCourse(null)
         }catch(err){
             console.log(err);
         }
